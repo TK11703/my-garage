@@ -35,6 +35,8 @@ ScaffoldingReadMe.txt
 *.nupkg
 # NuGet Symbol Packages
 *.snupkg
+# Machine-specific NuGet feed config
+[Nn]u[Gg]et.[Cc]onfig
 
 # dotenv environment variables file
 .env
