@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Aspire AppHost (dashboard)",
+      "type": "aspire",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/MyGarage.AppHost/MyGarage.AppHost.csproj",
+      "dashboardBrowser": "openExternalBrowser"
+    }
+  ]
+}
