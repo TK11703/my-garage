@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-apphost",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/MyGarage.AppHost/MyGarage.AppHost.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "aspire-run",
+      "type": "shell",
+      "command": "aspire run",
+      "options": {
+        "cwd": "${workspaceFolder}/src/MyGarage.AppHost"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

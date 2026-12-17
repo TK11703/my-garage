@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 
+
 var builder = DistributedApplication.CreateBuilder(args);
 
 string Required(string key) =>
@@ -24,7 +25,7 @@ var garageDb = postgres.AddDatabase("garagedb");
 var storage = builder.AddAzureStorage("storage").RunAsEmulator(emulator => emulator.WithDataVolume());
 var blobs = storage.AddBlobs("blobs");
 
-var api = builder.AddProject<Projects.MyGarage_Api>("api")
+var api = builder.AddDotnetProject("api", "..\\MyGarage.Api\\MyGarage.Api.csproj")
     .WithReference(garageDb)
     .WaitFor(garageDb)
     .WithReference(blobs)
@@ -56,7 +57,7 @@ if (builder.Configuration["StickerImport:RequestsPerMinute"] is { Length: > 0 } 
     api.WithEnvironment("StickerImport__RequestsPerMinute", stickerRate);
 }
 
-builder.AddProject<Projects.MyGarage_Web>("web")
+builder.AddDotnetProject("web", "..\\MyGarage.Web\\MyGarage.Web.csproj")
     .WithReference(api)
     .WaitFor(api)
     .WithExternalHttpEndpoints()
