@@ -2741,6 +2741,9 @@ li.text-body-secondary [data-testid="item-name"] {
     width: 22rem;
     max-width: calc(100vw - 1.5rem);
     margin-top: 0.5rem;
+    /* The alert tint is translucent; paint it over the solid surface so content behind the popover stays hidden. */
+    background-color: var(--mg-surface);
+    background-image: linear-gradient(var(--bs-alert-bg), var(--bs-alert-bg));
 }
 
 /* Underlined tab strip that sits above the content card */
@@ -2880,7 +2883,7 @@ form[data-sticker-import] .btn {
     justify-content: center;
     gap: 0.5rem;
     padding: 2.5rem 0.5rem 0.5rem;
-    background: rgba(var(--bs-body-bg-rgb), 0.94);
+    background: var(--bs-body-bg);
     text-align: center;
 }
 
